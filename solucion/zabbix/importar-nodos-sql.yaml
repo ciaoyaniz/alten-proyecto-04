@@ -1,0 +1,40 @@
+zabbix_export:
+  version: '7.4'
+  host_groups:
+    - uuid: 484f7fbfa8c54f0c9635e58dddefdf08
+      name: 'Servidores Windows'
+  hosts:
+    - host: vm-win-sql01
+      name: vm-win-sql01
+      templates:
+        - name: 'MSSQL by Zabbix agent 2'
+        - name: 'Windows by Zabbix agent'
+      groups:
+        - name: 'Servidores Windows'
+      interfaces:
+        - ip: 192.168.60.64
+          interface_ref: if1
+      macros:
+        - macro: '{$MSSQL.URI}'
+          value: 'sqlserver://localhost:1433'
+        - macro: '{$MSSQL.USER}'
+          value: zbx_monitor
+        - macro: '{$MSSQL.HOST}'
+          value: 192.168.60.64
+    - host: vm-win-sql02
+      name: vm-win-sql02
+      templates:
+        - name: 'MSSQL by Zabbix agent 2'
+        - name: 'Windows by Zabbix agent'
+      groups:
+        - name: 'Servidores Windows'
+      interfaces:
+        - ip: 192.168.60.65
+          interface_ref: if1
+      macros:
+        - macro: '{$MSSQL.URI}'
+          value: 'sqlserver://localhost:1433'
+        - macro: '{$MSSQL.USER}'
+          value: zbx_monitor
+        - macro: '{$MSSQL.HOST}'
+          value: 192.168.60.65
